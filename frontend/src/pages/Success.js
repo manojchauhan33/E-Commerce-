@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, Link } from 'react-router-dom'
 import SUCCESSIMAGE from '../assest/success.gif'
-import { Link } from 'react-router-dom'
+import SummaryApi from '../common' 
 
 const Success = () => {
   const [searchParams] = useSearchParams()
@@ -10,15 +10,17 @@ const Success = () => {
   useEffect(() => {
     const saveOrder = async () => {
       try {
-        const res = await fetch('http://localhost:5000/api/verify-payment', {
-          method: 'POST',
+        const res = await fetch(SummaryApi.verifyPayment.url, {
+          method: SummaryApi.verifyPayment.method,
           headers: {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({ sessionId })
         })
+
         const data = await res.json()
         console.log("Order Saved Response:", data)
+
       } catch (error) {
         console.error("Order Save Error:", error)
       }
@@ -38,7 +40,12 @@ const Success = () => {
         className='rounded mix-blend-multiply'
       />
       <p className='text-green-500 font-bold text-2xl'>Payment Successfully</p>
-      <Link to={"/order"} className='p-2 mt-5 border-2 border-green-600 rounded font-semibold text-green-600 hover:bg-green-600 hover:text-white'>See Orders</Link>
+      <Link 
+        to={"/order"} 
+        className='p-2 mt-5 border-2 border-green-600 rounded font-semibold text-green-600 hover:bg-green-600 hover:text-white'
+      >
+        See Orders
+      </Link>
     </div>
   )
 }

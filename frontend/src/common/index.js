@@ -1,7 +1,7 @@
-const backendDomain = "http://localhost:8080";
+// const backendDomain = process.env.Backend;
+const backendDomain = process.env.REACT_APP_BACKEND_URL;
 
 const SummaryApi = {
-  
   signUP: {
     url: `${backendDomain}/api/signup`,
     method: "post",
@@ -18,7 +18,7 @@ const SummaryApi = {
     url: `${backendDomain}/api/userLogout`,
     method: "get",
   },
-  
+
   allUser: {
     url: `${backendDomain}/api/all-user`,
     method: "get",
@@ -27,7 +27,7 @@ const SummaryApi = {
     url: `${backendDomain}/api/update-user`,
     method: "post",
   },
-  
+
   uploadProduct: {
     url: `${backendDomain}/api/upload-product`,
     method: "post",
@@ -52,7 +52,7 @@ const SummaryApi = {
     url: `${backendDomain}/api/product-details`,
     method: "post",
   },
-  
+
   addToCartProduct: {
     url: `${backendDomain}/api/addtocart`,
     method: "post",
@@ -73,7 +73,7 @@ const SummaryApi = {
     url: `${backendDomain}/api/delete-cart-product`,
     method: "post",
   },
-  
+
   searchProduct: {
     url: `${backendDomain}/api/search`,
     method: "get",
@@ -82,7 +82,7 @@ const SummaryApi = {
     url: `${backendDomain}/api/filter-product`,
     method: "post",
   },
-  
+
   payment: {
     url: `${backendDomain}/api/checkout`,
     method: "post",
@@ -91,12 +91,12 @@ const SummaryApi = {
     url: `${backendDomain}/api/verify-payment`,
     method: "post",
   },
-  
+
   forgetPassword: {
     url: `${backendDomain}/api/forgot-password`,
     method: "post",
   },
-  
+
   createOrder: {
     url: `${backendDomain}/api/cod-order`,
     method: "post",
@@ -124,10 +124,22 @@ const SummaryApi = {
     method: "patch",
   },
   customPerfume: {
-  url: `${backendDomain}/api/custom-perfume`,
-  method: "post"
-}
+    url: `${backendDomain}/api/custom-perfume`,
+    method: "post",
+  },
+  orderListss: {
+    url: `${backendDomain}/api/order-list`,
+    method: "get",
+  },
 
+  deleteOrder: {
+    url: (orderId) => `${backendDomain}/api/delete-order/${orderId}`,
+    method: "delete",
+  },
+//   verifyPayment: {
+//   url: `${backendDomain}/api/verify-payment`,
+//   method: "post",
+// },
 };
 
 export default SummaryApi;
