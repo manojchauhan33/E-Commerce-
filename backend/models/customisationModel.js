@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 const customPerfumeSchema = new mongoose.Schema({
   name: { type: String, required: true },
@@ -9,17 +9,15 @@ const customPerfumeSchema = new mongoose.Schema({
   topNote: { type: String, required: true },
   intensity: {
     type: String,
-    enum: ['light', 'medium', 'strong'],  // Define the valid values
-    required: true
+    enum: ["light", "medium", "strong"],
+    required: true,
   },
   bottleSize: { type: String, required: true },
   bottleColor: { type: String, required: true },
-  labelText: { type: String, default: '' },
-  specialInstructions: { type: String, default: '' },
-  quantity: { type: Number, default: 1 }
+  labelText: { type: String, default: "" },
+  specialInstructions: { type: String, default: "" },
+  quantity: { type: Number, default: 1 },
 });
 
-const CustomPerfume = mongoose.model('CustomPerfume', customPerfumeSchema);
+const CustomPerfume = mongoose.model("CustomPerfume", customPerfumeSchema);
 module.exports = CustomPerfume;
-
-

@@ -3,7 +3,7 @@ const mongoose = require('mongoose')
 const addToCart = mongoose.Schema({
    productId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Product', // ✅ Capital 'P'
+        ref: 'Product',
    },
    quantity: {
        type: Number,

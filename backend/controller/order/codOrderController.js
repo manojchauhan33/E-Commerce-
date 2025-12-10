@@ -12,8 +12,6 @@ const codOrderController = async (req, res) => {
         message: "Cart is empty",
       });
     }
-
-    // Fetch full product data
     const orderItems = await Promise.all(cartItems.map(async (item) => {
       const product = await Product.findById(item.productId);
       if (!product) return null;
@@ -27,7 +25,6 @@ const codOrderController = async (req, res) => {
       };
     }));
 
-    // Filter out null products
     const filteredItems = orderItems.filter(item => item !== null);
 
     const order = new Order({

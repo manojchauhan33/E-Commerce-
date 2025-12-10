@@ -38,7 +38,7 @@ const webhooks = async (request, response) => {
         name: item.productId.productName,
         price: item.productId.sellingPrice,
         quantity: item.quantity,
-        image: [item.productId.productImage], // array
+        image: [item.productId.productImage],
       }));
 
       const newOrder = new OrderModel({
@@ -51,7 +51,6 @@ const webhooks = async (request, response) => {
 
       await newOrder.save();
 
-      // Empty the user's cart
       user.cart = [];
       await user.save();
 

@@ -11,7 +11,7 @@ const orderController = async (req, res) => {
       .populate({
         path: "user",
         model: "User",
-        select: "name email address phone", // Added 'phone' to include phone details
+        select: "name email address phone", 
       })
       .sort({ createdAt: -1 });
 
@@ -23,7 +23,7 @@ const orderController = async (req, res) => {
       paymentMethod: order.paymentMethod,
       paymentStatus: order.paymentStatus,
       shipping_options: {
-        amount_shipping: order.shippingAmount || 0, // Adjusted to reflect actual shipping amount
+        amount_shipping: order.shippingAmount || 0,
       },
       user: {
         name: order.user?.name || "N/A",

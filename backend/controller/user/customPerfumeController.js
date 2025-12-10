@@ -1,6 +1,6 @@
-const CustomPerfume = require('../../models/customisationModel'); // Import model
+const CustomPerfume = require('../../models/customisationModel');
 
-// Controller to get all custom perfumes for a user
+
 const getCustomPerfumes = async (req, res) => {
   try {
     const userEmail = req.user.email; // Ensure user is authenticated

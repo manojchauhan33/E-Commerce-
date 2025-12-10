@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// Regular expression for validating phone number (example: 10 digits)
 const phoneRegex = /^[0-9]{10}$/;
 // Regular expression for validating email format
 const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
